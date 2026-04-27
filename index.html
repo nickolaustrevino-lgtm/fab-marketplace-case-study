@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fab Marketplace: Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ─── PAGE SHELL ────────────────────────────────────── */
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #eef0f6;
+  color: #1a2236;
+  padding: 2.5rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+.page {
+  width: 100%;
+  max-width: 880px;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 60px rgba(20,10,50,0.13), 0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* ─── HEADER ────────────────────────────────────────── */
+.header {
+  background: linear-gradient(150deg, #08091a 0%, #0e1d38 52%, #060f1c 100%);
+  padding: 3rem 3.5rem 2.6rem;
+  position: relative;
+  overflow: hidden;
+}
+/* ambient glow orbs */
+.header::before {
+  content: '';
+  position: absolute; top: -100px; right: -80px;
+  width: 480px; height: 480px;
+  background: radial-gradient(circle, rgba(110,55,255,0.16) 0%, transparent 65%);
+  border-radius: 50%; pointer-events: none;
+}
+.header::after {
+  content: '';
+  position: absolute; bottom: -80px; left: -60px;
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(0,195,175,0.10) 0%, transparent 65%);
+  border-radius: 50%; pointer-events: none;
+}
+.header-inner { position: relative; z-index: 1; }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.11);
+  border-radius: 22px;
+  padding: 5px 16px;
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: #9e82ff;
+  margin-bottom: 1.4rem;
+}
+
+.headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.7rem, 3.2vw, 2.55rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  max-width: 700px;
+}
+.headline em {
+  font-style: italic;
+  background: linear-gradient(90deg, #a78bff 20%, #00cfc0);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subhead {
+  font-size: 0.95rem;
+  color: #7a8eb8;
+  line-height: 1.7;
+  max-width: 620px;
+  font-weight: 400;
+}
+
+.header-meta {
+  margin-top: 1.6rem;
+  display: flex; gap: 1.8rem; flex-wrap: wrap;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+.meta-item {
+  font-size: 0.7rem; font-weight: 500;
+  color: #48607a; letter-spacing: 0.04em;
+}
+.meta-item strong { color: #9e82ff; font-weight: 600; }
+
+/* ─── ACCENT STRIPE ─────────────────────────────────── */
+.stripe { height: 3px; background: linear-gradient(90deg, #6d28d9, #a78bff 40%, #00cfc0 75%, #00a89a); }
+
+/* ─── PROOF BAND ─────────────────────────────────────── */
+.proof-band {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid #edf0f8;
+}
+.proof-cell {
+  padding: 1.5rem 1rem 1.3rem;
+  text-align: center;
+  border-right: 1px solid #edf0f8;
+}
+.proof-cell:last-child { border-right: none; }
+.proof-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.75rem; font-weight: 900;
+  line-height: 1; margin-bottom: 0.3rem;
+}
+.c-purple { color: #6d28d9; }
+.c-teal   { color: #00897a; }
+.c-dark   { color: #1a2236; }
+.c-gold   { color: #b8740a; }
+.proof-label { font-size: 0.63rem; color: #8a97b2; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+.proof-note  { font-size: 0.65rem; color: #b0bace; margin-top: 0.25rem; }
+
+/* ─── BODY ───────────────────────────────────────────── */
+.body { padding: 2.4rem 3.5rem; }
+
+/* ─── SECTION LABEL ─────────────────────────────────── */
+.sec-label {
+  font-size: 0.62rem; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: #6d28d9;
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 1rem;
+}
+.sec-label::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, #e6e0ff 0%, #edf0f8 40%, transparent);
+}
+
+/* ─── CHALLENGE BLOCK ───────────────────────────────── */
+.challenge-block {
+  background: linear-gradient(135deg, #faf8ff 0%, #f5f8ff 100%);
+  border: 1px solid #e0d8ff;
+  border-left: 3px solid #7c3aff;
+  border-radius: 0 12px 12px 0;
+  padding: 1.3rem 1.6rem;
+  margin-bottom: 2.4rem;
+}
+.challenge-block p {
+  font-size: 0.92rem; color: #2a3858; line-height: 1.75;
+}
+.challenge-block p + p { margin-top: 0.75rem; }
+
+/* ─── THREE PILLARS ─────────────────────────────────── */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 2.4rem;
+}
+.pillar {
+  border-radius: 12px;
+  padding: 1.3rem 1.25rem;
+  border: 1px solid #e8e0ff;
+  background: #faf8ff;
+  position: relative;
+  overflow: hidden;
+}
+.pillar::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #7c3aff, #a78bff);
+}
+.pillar.p2::before { background: linear-gradient(90deg, #b8740a, #e8b040); }
+.pillar.p3::before { background: linear-gradient(90deg, #00897a, #00cfc0); }
+.pillar-icon { font-size: 1.35rem; margin-bottom: 0.6rem; }
+.pillar-title {
+  font-size: 0.78rem; font-weight: 700;
+  color: #1a2236; text-transform: uppercase;
+  letter-spacing: 0.07em; margin-bottom: 0.45rem;
+}
+.pillar-copy { font-size: 0.83rem; color: #4a5878; line-height: 1.68; }
+.pillar-copy strong { color: #1a2236; }
+
+/* ─── MEASUREMENT CENTERPIECE ───────────────────────── */
+.measurement-wrap {
+  background: linear-gradient(135deg, #08091a 0%, #0e1d38 100%);
+  border-radius: 14px;
+  padding: 2rem 2.2rem;
+  margin-bottom: 2.4rem;
+  position: relative;
+  overflow: hidden;
+}
+.measurement-wrap::before {
+  content: '';
+  position: absolute; top: -60px; right: -60px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(110,55,255,0.18) 0%, transparent 65%);
+  border-radius: 50%; pointer-events: none;
+}
+.measurement-wrap::after {
+  content: '';
+  position: absolute; bottom: -40px; left: -30px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(0,195,175,0.10) 0%, transparent 65%);
+  border-radius: 50%; pointer-events: none;
+}
+.mw-inner { position: relative; z-index: 1; }
+.mw-kicker {
+  font-size: 0.62rem; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: #8060d0;
+  margin-bottom: 0.6rem;
+}
+.mw-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+  font-weight: 700; color: #fff;
+  line-height: 1.3; margin-bottom: 1.2rem;
+  max-width: 560px;
+}
+.mw-headline em {
+  font-style: italic;
+  background: linear-gradient(90deg, #a78bff, #00cfc0);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.mw-layers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+}
+.mw-layer {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+}
+.mw-layer-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 900;
+  line-height: 1; margin-bottom: 0.3rem;
+}
+.mw-layer.ml1 .mw-layer-num { color: #b8a0ff; }
+.mw-layer.ml2 .mw-layer-num { color: #f0c878; }
+.mw-layer.ml3 .mw-layer-num { color: #60e0d8; }
+.mw-layer-title {
+  font-size: 0.72rem; font-weight: 700;
+  color: #c8d4ec; text-transform: uppercase;
+  letter-spacing: 0.07em; margin-bottom: 0.3rem;
+}
+.mw-layer-copy { font-size: 0.75rem; color: #6a80a0; line-height: 1.6; }
+
+/* ─── IMPACT BAND ────────────────────────────────────── */
+.impact-band {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 2.4rem;
+}
+.impact-card {
+  border-radius: 12px;
+  padding: 1.3rem 1.3rem 1.2rem;
+  border: 1px solid #edf0f8;
+  background: #fafbff;
+  display: flex; gap: 0.85rem; align-items: flex-start;
+}
+.impact-card.ic2 { background: #fffcf4; border-color: #f0e4b0; }
+.impact-card.ic3 { background: #f4fdfb; border-color: #b8e4de; }
+.ic-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #7c3aff; flex-shrink: 0; margin-top: 5px;
+}
+.impact-card.ic2 .ic-dot { background: #b8740a; }
+.impact-card.ic3 .ic-dot { background: #00897a; }
+.ic-title {
+  font-size: 0.76rem; font-weight: 700;
+  color: #1a2236; margin-bottom: 0.3rem;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.ic-copy { font-size: 0.81rem; color: #4a5878; line-height: 1.68; }
+.ic-copy strong { color: #1a2236; }
+
+/* ─── SCALE ROW ──────────────────────────────────────── */
+.scale-row {
+  display: flex; gap: 0.55rem; flex-wrap: wrap;
+  margin-bottom: 2.4rem;
+}
+.scale-chip {
+  font-size: 0.7rem; font-weight: 600;
+  padding: 5px 13px; border-radius: 16px;
+  letter-spacing: 0.04em;
+}
+.scale-chip.purple { background: #f2eeff; border: 1px solid #cfc0ff; color: #5220b0; }
+.scale-chip.teal   { background: #ecfdfb; border: 1px solid #a8e0d8; color: #006e66; }
+.scale-chip.gold   { background: #fdf8ec; border: 1px solid #e8d488; color: #7a5002; }
+.scale-chip.slate  { background: #f0f4fa; border: 1px solid #c8d8ee; color: #3a5070; }
+
+/* ─── CLOSING ────────────────────────────────────────── */
+.closing {
+  background: linear-gradient(135deg, #f6f3ff 0%, #f0fdfa 100%);
+  border: 1px solid #ddd4ff;
+  border-radius: 14px;
+  padding: 1.6rem 2rem;
+  display: flex; gap: 1.4rem; align-items: flex-start;
+}
+.closing-bar {
+  width: 4px; border-radius: 4px; flex-shrink: 0;
+  align-self: stretch;
+  background: linear-gradient(180deg, #7c3aff 0%, #00cfc0 100%);
+}
+.closing-copy {
+  font-size: 0.92rem; color: #2a3858; line-height: 1.75;
+  font-style: italic;
+}
+.closing-copy strong { color: #7c3aff; font-style: normal; }
+.closing-byline {
+  font-size: 0.7rem; color: #8a97b2;
+  margin-top: 0.6rem; font-style: normal;
+}
+
+/* ─── FOOTER ─────────────────────────────────────────── */
+.footer {
+  padding: 1rem 3.5rem;
+  border-top: 1px solid #edf0f8;
+  display: flex; justify-content: space-between; align-items: center;
+  background: #fafbff;
+}
+.footer-note { font-size: 0.68rem; color: #aab4c8; }
+.pdf-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #6d28d9; border: none; border-radius: 20px;
+  padding: 7px 20px; font-size: 0.69rem; font-weight: 600;
+  color: #fff; cursor: pointer; font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.05em; text-decoration: none;
+  transition: background 0.18s;
+}
+.pdf-btn:hover { background: #5920c0; }
+
+/* ─── PRINT ──────────────────────────────────────────── */
+@media print {
+  body { background: #fff; padding: 0; }
+  .page { box-shadow: none; border-radius: 0; max-width: 100%; }
+  .header, .proof-band, .pillars, .measurement-wrap,
+  .impact-band, .closing {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .pdf-btn { display: none; }
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────── */
+@media (max-width: 680px) {
+  body { padding: 0.75rem; }
+  .header { padding: 2rem 1.4rem 1.8rem; }
+  .body { padding: 1.6rem 1.4rem; }
+  .footer { padding: 0.9rem 1.4rem; flex-direction: column; gap: 0.75rem; text-align: center; }
+  .proof-band { grid-template-columns: repeat(2, 1fr); }
+  .proof-cell:nth-child(3) { border-top: 1px solid #edf0f8; }
+  .proof-cell:nth-child(4) { border-top: 1px solid #edf0f8; }
+  .pillars { grid-template-columns: 1fr; }
+  .mw-layers { grid-template-columns: 1fr; }
+  .impact-band { grid-template-columns: 1fr; }
+  .headline { font-size: 1.55rem; }
+}
+</style>
+</head>
+<body>
+<article class="page">
+
+  <!-- ── HEADER ─────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-inner">
+
+      <div class="eyebrow">&#128202;&nbsp; B2B Marketplace &nbsp;·&nbsp; Global Growth &nbsp;·&nbsp; Measurement Leadership</div>
+
+      <h1 class="headline">
+        Built a privacy-first measurement infrastructure<br>
+        to <em>scale Fab Marketplace across 10 global markets.</em>
+      </h1>
+
+      <p class="subhead">
+        When Epic Games launched Fab Marketplace into a category owned by a dominant incumbent, the immediate need was not just media. It was a smarter way to measure, decide, and invest. I led strategy, built the measurement foundation from the ground up, and ran paid media across global markets.
+      </p>
+
+      <div class="header-meta">
+        <div class="meta-item">Client:&nbsp; <strong>Epic Games / Fab Marketplace</strong></div>
+        <div class="meta-item">Scope:&nbsp; <strong>Global GTM &amp; Media Operations</strong></div>
+        <div class="meta-item">Markets:&nbsp; <strong>10 Active Simultaneously</strong></div>
+        <div class="meta-item">Role:&nbsp; <strong>Strategy, Measurement &amp; Media Lead</strong></div>
+      </div>
+
+    </div>
+  </header>
+  <div class="stripe"></div>
+
+  <!-- ── PROOF BAND ───────────────────────────────────── -->
+  <div class="proof-band" role="region" aria-label="Key proof points">
+    <div class="proof-cell">
+      <div class="proof-num c-purple">10</div>
+      <div class="proof-label">Global Markets</div>
+      <div class="proof-note">Active simultaneously</div>
+    </div>
+    <div class="proof-cell">
+      <div class="proof-num c-gold">100+</div>
+      <div class="proof-label">Active Campaigns</div>
+      <div class="proof-note">At peak scale</div>
+    </div>
+    <div class="proof-cell">
+      <div class="proof-num c-teal">Multi-x</div>
+      <div class="proof-label">Search ROAS</div>
+      <div class="proof-note">Return on acquisition</div>
+    </div>
+    <div class="proof-cell">
+      <div class="proof-num c-dark" style="font-size:1.2rem; padding-top:0.2rem;">Ground&#8209;Up</div>
+      <div class="proof-label">Measurement Stack</div>
+      <div class="proof-note">Privacy-first by design</div>
+    </div>
+  </div>
+
+  <!-- ── BODY ────────────────────────────────────────── -->
+  <main class="body">
+
+    <!-- CHALLENGE -->
+    <div class="sec-label">The Challenge</div>
+    <div class="challenge-block">
+      <p>Fab Marketplace launched into a category where an established rival had a 12-year head start. The real challenge was not awareness. It was building a media and measurement system that could compete intelligently: one that tied investment to revenue quality, respected creator data, and held up under scrutiny from finance and leadership.</p>
+      <p>Standard attribution models did not apply. Internal reporting was focused on registrations, not on the transaction value that actually drives marketplace health. The creator audience, professional 3D artists and developers, does not respond to broad, generic advertising.</p>
+    </div>
+
+    <!-- WHAT I LED -->
+    <div class="sec-label">What I Led</div>
+    <div class="pillars">
+
+      <div class="pillar">
+        <div class="pillar-icon">📐</div>
+        <div class="pillar-title">Redefining Success</div>
+        <div class="pillar-copy">Shifted the shared KPI from registration volume to <strong>Creator LTV</strong>, aligning media investment with the revenue outcomes that actually determined marketplace health.</div>
+      </div>
+
+      <div class="pillar p2">
+        <div class="pillar-icon">🏗️</div>
+        <div class="pillar-title">Measurement Infrastructure</div>
+        <div class="pillar-copy">Built a <strong>privacy-first measurement stack from the ground up</strong>: a reusable, multi-layer approach to incrementality and attribution that works without user-level tracking.</div>
+      </div>
+
+      <div class="pillar p3">
+        <div class="pillar-icon">🌍</div>
+        <div class="pillar-title">Global Media Activation</div>
+        <div class="pillar-copy">Ran paid media across 10 markets, managing <strong>100+ simultaneous campaigns</strong>, multiple product lines, and seasonal flights through a lean, centralized operating model.</div>
+      </div>
+
+    </div>
+
+    <!-- MEASUREMENT CENTERPIECE -->
+    <div class="measurement-wrap" role="region" aria-label="Measurement infrastructure">
+      <div class="mw-inner">
+        <div class="mw-kicker">Central to the Engagement</div>
+        <h2 class="mw-headline">A measurement foundation built for<br><em>a privacy-first world.</em></h2>
+        <div class="mw-layers">
+          <div class="mw-layer ml1">
+            <div class="mw-layer-num">01</div>
+            <div class="mw-layer-title">Modeled Measurement</div>
+            <div class="mw-layer-copy">Channel-level models that tied media investment to marketplace revenue, enabling confident budget decisions without relying on user-level data.</div>
+          </div>
+          <div class="mw-layer ml2">
+            <div class="mw-layer-num">02</div>
+            <div class="mw-layer-title">Incrementality Testing</div>
+            <div class="mw-layer-copy">Structured tests to isolate true media-driven lift from organic momentum, producing outcomes finance and leadership could trust and act on.</div>
+          </div>
+          <div class="mw-layer ml3">
+            <div class="mw-layer-num">03</div>
+            <div class="mw-layer-title">Privacy-Preserving Attribution</div>
+            <div class="mw-layer-copy">A clean, reusable attribution layer built to align with Epic's data principles and extend across Fab, engine initiatives, and future product lines.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUSINESS IMPACT -->
+    <div class="sec-label">Business Impact</div>
+    <div class="impact-band">
+
+      <div class="impact-card">
+        <div class="ic-dot"></div>
+        <div>
+          <div class="ic-title">Investment Tied to Revenue</div>
+          <div class="ic-copy">Media spend was directly linked to measurable marketplace revenue growth, not account creation. Leadership gained a clear, credible view of payback and where to scale next.</div>
+        </div>
+      </div>
+
+      <div class="impact-card ic2">
+        <div class="ic-dot"></div>
+        <div>
+          <div class="ic-title">A Reusable, Scalable Foundation</div>
+          <div class="ic-copy">The measurement system was designed to outlast the campaign, now supporting multiple product lines and new launches across the Epic ecosystem under a common methodology.</div>
+        </div>
+      </div>
+
+      <div class="impact-card ic3">
+        <div class="ic-dot"></div>
+        <div>
+          <div class="ic-title">Confident Global Scale</div>
+          <div class="ic-copy">Consistent decision-making across 10 markets, 100+ active campaigns, and multiple seasonal and product-launch flights, without proportionally scaling overhead.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SCALE CONTEXT -->
+    <div class="sec-label">Scope &amp; Scale</div>
+    <div class="scale-row">
+      <span class="scale-chip purple">📦 Marketplace GTM</span>
+      <span class="scale-chip gold">🛒 Seasonal Sales Campaigns</span>
+      <span class="scale-chip teal">♾️ Evergreen Paid Media</span>
+      <span class="scale-chip purple">🤖 AI Product Launches</span>
+      <span class="scale-chip slate">🌐 10 Global Markets</span>
+      <span class="scale-chip teal">🔒 Privacy-First Measurement</span>
+      <span class="scale-chip gold">📊 Cross-Functional Reporting</span>
+    </div>
+
+    <!-- CLOSING -->
+    <div class="closing" role="complementary">
+      <div class="closing-bar"></div>
+      <div>
+        <p class="closing-copy">Effective media at scale is not just about execution. It is about having the infrastructure to make every next investment decision smarter than the last. At Fab, I built that infrastructure from the ground up: <strong>a privacy-first measurement system aligned to real business outcomes</strong>, deployed across a competitive global marketplace, and designed to compound value well beyond any single campaign.</p>
+        <p class="closing-byline">N. Trevino &nbsp;·&nbsp; Digital Media Strategy &nbsp;·&nbsp; Available for senior marketing and media leadership roles</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── FOOTER ───────────────────────────────────────── -->
+  <footer class="footer">
+    <span class="footer-note">Details prepared in accordance with client confidentiality &nbsp;·&nbsp; Full work available upon request</span>
+    <a href="#" onclick="window.print(); return false;" class="pdf-btn">&#128438;&nbsp; Save as PDF</a>
+  </footer>
+
+</article>
+</body>
+</html>
